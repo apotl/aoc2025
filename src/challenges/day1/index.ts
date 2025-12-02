@@ -1,7 +1,10 @@
 import { dir, error } from "console";
 import * as fs from "fs";
 
-const input = fs.readFileSync(`${process.cwd()}/src/day1/input.txt`, "utf8");
+const input = fs.readFileSync(
+  `${__dirname.replace("dist/", "src/")}/input.txt`,
+  "utf8",
+);
 
 interface IInstruction {
   readonly displacement: number;
@@ -80,32 +83,6 @@ export class Dial {
     );
     this.clicks += posClicks;
 
-    /*
-        if (instruction.displacement < 0) {
-            if (Math.abs(instruction.displacement) <= this.getRange() && pendingLocation == this.min) {
-                this.clicks += 1
-            }
-            else if (Math.abs(instruction.displacement) > this.getRange() && pendingLocation == this.min) {
-
-            }
-            else if (Math.abs(instruction.displacement) <= this.getRange() && pendingLocation != this.min) {
-                if (this.location != this.min) {
-
-                }
-
-            }
-            else if (Math.abs(instruction.displacement) > this.getRange() && pendingLocation != this.min) {
-                this.clicks -= 1
-                if (this.location != this.min) {
-
-                this.clicks += 1
-                }
-
-            }
-
-        }
-        */
-
     // normalize negative numbers
     this.location =
       pendingLocation < 0
@@ -151,12 +128,6 @@ export function part2(): number {
   });
 
   for (const instruction of instructions) {
-    console.log(
-      "loc %s nxt_mv %s clicks %s",
-      dial.getLocation(),
-      instruction.displacement,
-      dial.getClicks(),
-    );
     dial.applyInstruction(instruction);
   }
 
